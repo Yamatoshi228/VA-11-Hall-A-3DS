@@ -1,0 +1,150 @@
+// The words this app adds to the game, for the second language: English<TAB>Russian. \n is a line break. The rest comes from the translated game itself.
+Failed drink	Неудачный напиток
+Opening	Вступление
+Anna	Анна
+Prologue	Пролог
+< Back	< Назад
+You're about to buy the %s for $%d	Вы собираетесь купить: %s за $%d
+Please tap again or press A to confirm.	Нажмите ещё раз или кнопку A.
+Tap an item to examine it.	Нажмите на желаемый предмет.
+Tap it again to buy it.	Нажмите на него ещё раз, чтобы купить.
+You already have %s.	Уже куплено: %s.
+Not enough money: %s costs $%d.	Не хватает денег: %s стоит $%d.
+Bought: %s.	Куплено: %s.
+No shop data.	Нет данных магазина.
+L/R: tabs	L/R:\nвкладки
+B: list	B:\nсписок
+A: take it	A: взять
+A: open\nB: back	A: открыть\nB: назад
+A: drinks	A:\nнапитки
+A / tap: next    B: back	A / касание: далее   B: назад
+A / tap: next     B: back	A / касание: далее   B: назад
+A / tap: next	A / касание: далее
+A / tap: back to the title	A / касание: в главное меню
+Hold A or the screen: faster	Держите A или экран: быстрее
+Could not write the save. Is the SD card writable?	Не удалось сохранить. Проверьте, что карта SD доступна для записи.
+Nothing to load in that slot.	В этой ячейке нечего загружать.
+Your game is saved.	Игра сохранена.
+Save or load your game. Tap the phone, or use the D-pad and A.\nB / back arrow: go back.   Home: close.	Сохраните или загрузите игру. Нажимайте на телефон или используйте крестовину и A.\nB / стрелка: назад.   Домик: закрыть.
+Choose a slot. L/R or the number tabs change the page.	Выберите ячейку. L/R или вкладки с цифрами листают страницы.
+RESULTS	ИТОГИ
+Extra	Премия
+Total funds: $%d	Всего на счету: $%d
+BREAK	ПЕРЕРЫВ
+Jill	Джилл
+Save  (X)	Сохранить  (X)
+Continue  (A)	Продолжить  (A)
+Ask Anna:	Спросить Анну:
+New Game Plus	Новая игра+
+Return to the bar	Вернуться в бар
+Save	Сохранить
+Back to title	В главное меню
+Make sure to save your data\nusing the Life Backup App.	Не забывайте сохраняться\nв приложении Life Backup.
+Tap to close	Нажмите, чтобы закрыть
+Music (BGM)	Музыка
+Sounds (SFX)	Звуки
+Back  (B)	Назад  (B)
+D-pad + A, or tap.  SELECT: tools  START: quit	Крестовина + A или касание.  START: выход
+Tap or A: skip	Касание или A: пропустить
+Ready!  (Y)	Готово!  (Y)
+A: play\nL/R: page\nB: back	A: играть\nL/R: стр.\nB: назад
++Pad, A: press    B: close	+Пад, A: нажать    B: закрыть
+L/R: page   A: add	L/R: стр.   A: добавить
+Go to\nwork >	На\nработу >
+Shop	Магазин
+-- empty --	-- пусто --
+Prologue %d	Пролог %d
+Day %d- %s	День %d- %s
+Break	Перерыв
+Bar	Бар
+Audio is unavailable: the DSP firmware (sdmc:/3ds/dspfirm.cdc) was not found.	Звук недоступен: не найден файл DSP (sdmc:/3ds/dspfirm.cdc).
+%s%s\n%d:%02d / %d:%02d   volume %d%%   playlist: %d songs	%s%s\n%d:%02d / %d:%02d   громкость %d%%   песен в списке: %d
+(paused) 	(пауза) 
+Add songs by tapping titles on the left. Tap two slots to swap them; tap one twice to remove it.	Добавляйте песни, нажимая на названия слева. Две ячейки подряд меняются местами; двойное нажатие убирает песню.
+Not enough money.	Не хватает денег.
+PRESS A BUTTON!	НАЖМИТЕ КНОПКУ A!
+A TO SHOOT / +PAD TO MOVE	A СТРЕЛЯТЬ, КРЕСТОВИНА ПЕРЕМЕЩЕНИЕ
+PAUSE	ПАУЗА
++Pad / Circle Pad: move	Крестовина / круговая панель: движение
+A or X: shoot (hold)	A или X: стрелять (держать)
+L or R: move slowly (hold)	L или R: двигаться медленно (держать)
+START: pause	START: пауза
+B: back to the room	B: назад в комнату
+Console	Приставка
+Nothing has been said yet.	Пока ничего не сказано.
+Up / Down: scroll	Вверх / вниз: листать
+B or tap: close	B или касание: закрыть
+SELECT: past lines	SELECT: прошлые реплики
+Trophy	Трофей
+Trophies: %d of %d	Трофеи: %d из %d
+This one is a secret.	Это секрет.
+Earned	Получен
+Not earned yet	Ещё не получен
+Welcome to Valhalla!	Добро пожаловать в Вальхаллу!
+What can I get you?	Что будете пить?
+G'evening	Вечер добрый
+The chapter's name means "First"	Название главы значит «Первая»
+Coming right up	Сейчас будет
+This chapter's name means "Bitter"	Название этой главы значит «Горькая»
+Time to mix drinks and change lives	Время смешивать напитки и менять жизни
+And this one means "Sweet". Ain't that sweet?	А эта значит «Сладкая». Ну разве не сладко?
+Please come again	Заходите ещё
+And thank you for playing	И спасибо за игру
+Welcome back!	С возвращением!
+Here for another round?	Ещё по одной?
+Caci... que?	Каси... что?
+It's not everyday a client gives you a gift	Не каждый день клиент дарит тебе подарок
+Deep breaths	Дыши глубже
+Chat behind the bar with a bandaged girl	Поговорите за баром с забинтованной девушкой
+Don't call me Becky!	Не зови меня Бекки!
+Chat with Becky behind the bar	Поговорите с Бекки за баром
+I feel like an adult	Чувствую себя взрослой
+Make sure Jill pays all of her bills	Сделайте так, чтобы Джилл оплатила все счета
+Focus!	Соберись!
+Make sure Jill doesn't get distracted even once	Сделайте так, чтобы Джилл ни разу не отвлеклась
+Cozy hell	Уютный ад
+Get the "Bad" ending	Получите «плохую» концовку
+Dorothinquisition!	Доротинквизиция!
+Get Dorothy's ending	Получите концовку Дороти
+Tim's Curry	Карри Тима
+Help a guy open his curry stand	Помогите одному парню открыть лавку с карри
+Listen to my song!	Слушай мою песню!
+Attend a concert	Побывайте на концерте
+Sisterly bonding	Сестринские узы
+Get Alma's ending	Получите концовку Альмы
+And now, for something completely different...	А теперь нечто совсем иное...
+Get to the good ending	Дойдите до хорошей концовки
+Cyberfunk	Киберфанк
+Decorate Jill's room in the most flamboyant way possible	Украсьте комнату Джилл как можно более кричаще
+Underappreciated drink	Недооценённый напиток
+There's a drink nobody asks for...	Есть напиток, который никто не заказывает...
+I know what I said	Я знаю, что сказал
+Sometimes a wrong drink can be the right thing	Иногда неправильный напиток - то, что нужно
+Flawless Service	Безупречная работа
+Get a flawless service bonus	Получите премию за безупречную работу
+Employee of the month	Работник месяца
+Get ALL the flawless service bonuses	Получите ВСЕ премии за безупречную работу
+Did you miss me?	Скучали по мне?
+Somebody is back	Кое-кто вернулся
+(' w ')	(' w ')
+You don't need to be in a stream to see the audience react	Чтобы увидеть реакцию зрителей, стрим не нужен
+I like it, okay?	Нравится мне, ясно?
+Fill your playlist (ALL of it) with a song you like	Заполните весь плейлист одной любимой песней
+So unnecessary	Сплошные излишества
+Fill the room with all the clutter	Заставьте комнату всем этим хламом
+Living with style	Жить со вкусом
+Unlock all the decoration options	Откройте все варианты оформления
+Hit the jukebox	Заведи шарманку
+Unlock all the songs	Откройте все песни
+Hey Jules	Эй, Джулс
+Play a video game	Сыграйте в видеоигру
+In the name of beauty!	Во имя красоты!
+Win a video game	Пройдите видеоигру
+An old friend	Старая подруга
+A certain drink might bring Dana's old friend to the bar.	Один напиток может привести в бар старую подругу Даны.
+On a hacking pilgrimage	Хакерское паломничество
+Serving a certain drink to a hacker will bring another hacker to the bar	Подайте хакеру нужный напиток, и в бар придёт другой хакер
+A different breed of cat	Кошка другой породы
+Serving certain drink to one cat might bring another cat to the bar	Подайте одной кошке нужный напиток, и в бар может прийти другая
+Every last one	Все до единого
+Get all the other trophies (the three guests do not count)	Получите все остальные трофеи (три гостьи не в счёт)

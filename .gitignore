@@ -1,0 +1,26 @@
+# NEVER commit anything derived from the game
+build_data/
+pack_en/
+pack_ru/
+romfs/
+out/
+build/
+*.elf
+*.3dsx
+*.cia
+*.smdh
+*.bnr
+*.cgfx
+*.ogg
+*.wav
+*.png
+*.gif
+*.t3x
+data.win
+scripts/
+
+# tools you download yourself
+bin/
+
+__pycache__/
+*.pyc
