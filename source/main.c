@@ -867,13 +867,35 @@ static void stage_face(const char *prefix, const char *face) {
             if ((!strcmp(p, "dana") && strcmp(face, "intensify")) || (!strcmp(p, "doro") && !strcmp(face, "think"))) stage[i].shake = 0;
         }
 }
+static void stage_hide_all(void) { for (int i = 0; i < nstage; i++) { if (strcmp(chrs[stage[i].chr].obj, "sprite_seimask")) stage[i].gone = 1; else stage_drop(i--); } }
+static void face_cue(const char *s) { char p[32]; snprintf(p, sizeof p, "%s", s); char *f = strchr(p, ','); if (f) { *f = 0; stage_face(p, f + 1); } }
+/* who was there when each of the last lines came up: B goes back to a line, and those who have left since are back too */
+#define WHO_MAX 128
+static struct { const DLine *l; int n; StageChar who[MAX_STAGE]; } who_log[WHO_MAX]; static int who_at;
+static Cue who_cue[MAX_CUES]; static int who_ncue;               /* the old line on the screen: what happens at its end is still to come */
+static void stage_back(const DLine *l) {
+    for (int k = 1; k <= WHO_MAX; k++) {
+        int i = (who_at - k + WHO_MAX) % WHO_MAX;
+        if (who_log[i].l != l) continue;
+        nstage = who_log[i].n; memcpy(stage, who_log[i].who, sizeof stage); memcpy(who_cue, l->cue, sizeof who_cue); who_ncue = l->ncue;
+        for (int g = 0; g < nstage; g++) { if (stage[g].gone) { stage_drop(g--); continue; } stage[g].fade = FADE_FULL; stage[g].px = (float)stage[g].x; }
+        return;
+    }
+}
 static void apply_line(const DLine *l) {
-    if (l->hide_all) for (int i = 0; i < nstage; i++) { if (strcmp(chrs[stage[i].chr].obj, "sprite_seimask")) stage[i].gone = 1; else stage_drop(i--); }
+    for (int i = 0; i < who_ncue; i++) {
+        const Cue *c = &who_cue[i];
+        if (c->kind == CUE_LEAVE) stage_hide(c->name); else if (c->kind == CUE_ALL_LEAVE) stage_hide_all(); else if (c->kind == CUE_FACE) face_cue(c->name);
+        else if (c->kind == CUE_CARD && strcmp(c->name, "anna")) stage_hide(c->name);
+    }
+    who_ncue = 0;
+    if (l->hide_all) stage_hide_all();
     for (int i = 0; i < l->nhide; i++) stage_hide(l->hide[i]);
     for (int i = 0; i < l->nshow; i++) stage_show(l->show[i].obj, l->show[i].x);
     for (int i = 0; i < l->nface; i++) stage_face(l->face[i].prefix, l->face[i].face);
     snprintf(talker, sizeof talker, "%s", l->talker);
     bar_order(&bar, l->order);
+    who_log[who_at].l = l; who_log[who_at].n = nstage; memcpy(who_log[who_at].who, stage, sizeof stage); who_at = (who_at + 1) % WHO_MAX;
 }
 
 /* Streaming-chan brings her own song: it plays once over the music, which goes on when it ends or she leaves */
@@ -916,6 +938,9 @@ static void cue_fire(const Cue *c) {
         case CUE_CHANGE: tv_unlock(&tv); break;
         case CUE_ANNATV: tv_anna(&tv); break;
         case CUE_FADE: white_t = 1; break;
+        case CUE_LEAVE: stage_hide(c->name); break;                    /* the goodbye has been said */
+        case CUE_ALL_LEAVE: stage_hide_all(); break;
+        case CUE_FACE: face_cue(c->name); break;
         case CUE_DAKI: stage_extra("stream"); break;                      /* she brought a pillow */
         case CUE_TIPSY: stage_extra("gaby"); break;
         case CUE_GOGO: ctx_set(&bar.ctx, "streamingsong", "1"); break;
@@ -994,7 +1019,8 @@ static void draw_window(int typing, u32 bgcolor) {
         int bl = (int)(bt % 240u) - (int)((bk * 2654435761u >> 16) % 7u) * 20;
         int eyef = bl < 0 || bl >= 24 ? 0 : bl / 8 + 1; if (eyef >= sc->eyes.count) eyef = 0;
         int lipf = -1;                                                        /* the mouth is part of the face until it talks */
-        if (typing && talker[0] && !strncmp(c->prefix, talker, strlen(talker)) && sc->lips.count > 0)
+        int talks = talker[0] && (!strncmp(c->prefix, talker, strlen(talker)) || (!strcmp(c->obj, "sprite_doge_a") && !strcmp(talker, "rad")));      /* both of the prologue's dogs talk with Rad's voice */
+        if (typing && talks && sc->lips.count > 0)
             lipf = (int)(tick / (!strcmp(c->prefix, "dana") ? 7u : 8u)) % sc->lips.count;
         if (!strcmp(c->obj, "sprite_seimask")) bodyf = sc->leave / 4 > 7 ? 7 : sc->leave / 4;
         else if (!strcmp(c->prefix, "sei")) { int masked = 0; for (int k = 0; k < nstage; k++) masked |= stage[k].leave; if (masked) continue; }      /* still inside the helmet */
@@ -2960,7 +2986,7 @@ int main(void) {
                     anna_scene_done(&anna, has, step); ANNA_GO();
                 }
             }
-            if ((kd & KEY_B) && li > an_s) { li--; textlog_undo(&tlog); reveal = 1e9f; }
+            if ((kd & KEY_B) && li > an_s) { li--; stage_back(&sc.lines[li]); textlog_undo(&tlog); reveal = 1e9f; }
             reveal += pic_hold ? 0 : 1.2f;
         } else if (ok && mode == MODE_GAMEOVER) {
             if (++over_t > 30 && (kd & (KEY_A | KEY_TOUCH)) && WIPE()) { bar.fired = 0; TO_TITLE(); }
@@ -2991,7 +3017,7 @@ int main(void) {
                     for (int k = en_s; k < en_e; k++) if (sc.lines[k].has_step) { has = 1; step = sc.lines[k].next_step; }
                     endings_scene_done(&en, has, step); END_GO();
                 }
-            } else if ((kd & KEY_B) && li > en_s) { li--; textlog_undo(&tlog); reveal = 1e9f; }
+            } else if ((kd & KEY_B) && li > en_s) { li--; stage_back(&sc.lines[li]); textlog_undo(&tlog); reveal = 1e9f; }
             reveal += 1.2f;
         } else if (ok && mode == MODE_CHAPTER) {
             int shown_at = chapter == 2 ? 91 : 241;                     /* when the title is on screen: a press before that brings it up, the next one goes on */
@@ -3048,7 +3074,7 @@ int main(void) {
                     }
                 }
             } else if ((l->late & 3) && utf8_prefix(l->text, (int)reveal) >= total) sunday_tags(l, 1);      /* a picture that comes when the line is out */
-            if ((kd & KEY_B) && li > sun_s && mode == MODE_SUNDAY) { li--; textlog_undo(&tlog); reveal = 1e9f; }
+            if ((kd & KEY_B) && li > sun_s && mode == MODE_SUNDAY) { li--; stage_back(&sc.lines[li]); textlog_undo(&tlog); reveal = 1e9f; }
             reveal += 1.2f;
         } else if (ok && mode == MODE_HUB && popup_open) {
             if (kd & (KEY_A | KEY_B | KEY_TOUCH)) { popup_open = 0; audio_sfx("buttonclick"); }
@@ -3212,7 +3238,7 @@ int main(void) {
                     }
                 }
             }
-            if ((kd & KEY_B) && li > (mode == 3 ? seg_s : 0)) { box_gone = 0; li--; textlog_undo(&tlog); reveal = 1e9f; }
+            if ((kd & KEY_B) && li > (mode == 3 ? seg_s : 0)) { box_gone = 0; li--; stage_back(&sc.lines[li]); textlog_undo(&tlog); reveal = 1e9f; }
             if (mode == 0) {
                 if (kd & KEY_R) { cur = (cur + 1) % NSCRIPTS; LOAD_SCRIPT(); }
                 if (kd & KEY_L) { cur = (cur + NSCRIPTS - 1) % NSCRIPTS; LOAD_SCRIPT(); }

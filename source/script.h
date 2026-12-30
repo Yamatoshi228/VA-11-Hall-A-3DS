@@ -19,9 +19,10 @@ typedef struct {
 /* a sound or music change written into a line; it happens when the text has typed itself as far as `at` bytes */
 typedef enum { CUE_SHAKE = 1, CUE_CRASH, CUE_BOOM, CUE_BANG, CUE_DOOR, CUE_SOUND, CUE_STOPMUSIC, CUE_SILENCE, CUE_WDIGFH, CUE_ENDSONGS, CUE_CG_OFF,
     CUE_CARD, CUE_GLITCH, CUE_ID, CUE_ID_OFF, CUE_HACK, CUE_TRUTHBOX, CUE_TRUTH, CUE_FRAME,
-    CUE_PAUSE, CUE_CHAT, CUE_CHANNEL, CUE_CHANGE, CUE_ANNATV, CUE_FADE, CUE_DAKI, CUE_TIPSY, CUE_GOGO, CUE_KINDS } CueKind;       /* pictures and effects that go over the scene */
-#define MAX_CUES 6
-typedef struct { CueKind kind; int at; char name[20]; } Cue;       /* name: what the command says: a sound, whose card, how long a pause, the viewers' mood, a TV channel */
+    CUE_PAUSE, CUE_CHAT, CUE_CHANNEL, CUE_CHANGE, CUE_ANNATV, CUE_FADE, CUE_DAKI, CUE_TIPSY, CUE_GOGO,
+    CUE_LEAVE, CUE_ALL_LEAVE, CUE_FACE, CUE_KINDS } CueKind;       /* pictures and effects that go over the scene */
+#define MAX_CUES 8
+typedef struct { CueKind kind; int at; char name[32]; } Cue;       /* name: what the command says: a sound, whose card, how long a pause, the viewers' mood, a TV channel */
 
 typedef struct {
     char speaker[NAME_LEN];       /* "" when the line has no [C:n]Name:[C:C] header */
@@ -29,7 +30,7 @@ typedef struct {
     char *text;                   /* UTF-8, '#' line-break markers removed */
     ShowCmd show[MAX_SHOW];       /* characters to show before this line */
     int nshow;
-    char hide[MAX_SHOW][16];      /* [XS:<prefix>hide,1] prefixes, e.g. "dan" */
+    char hide[MAX_SHOW][16];      /* [XS:<prefix>hide,1] prefixes, e.g. "dan"; written after the words it is a cue instead: a guest says goodbye before leaving */
     int nhide;
     FaceCmd face[MAX_SHOW];       /* [XS:<prefix>face,<name>] */
     int nface;

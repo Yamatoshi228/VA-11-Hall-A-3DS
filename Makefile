@@ -81,6 +81,8 @@ test-units:
 	$(T)/test_bar $(DATA)/romfs
 	gcc -Wall -Wextra -O1 $(SAN) -o $(T)/test_days tests/test_days.c source/bar.c source/endings.c source/story.c source/mixer.c source/script.c
 	$(T)/test_days $(DATA)/romfs
+	gcc -Wall -Wextra -O2 -Wno-stringop-truncation -o $(T)/test_who tests/test_who.c source/bar.c source/endings.c source/story.c source/mixer.c source/script.c source/sunday.c
+	$(T)/test_who $(DATA)/romfs
 	gcc -Wall -Wextra -O1 $(SAN) -o $(T)/test_anna tests/test_anna.c source/anna.c source/script.c
 	$(T)/test_anna $(DATA)/romfs
 	gcc -Wall -Wextra -O1 $(SAN) -o $(T)/test_sunday tests/test_sunday.c source/sunday.c source/script.c source/story.c source/bar.c source/endings.c source/mixer.c

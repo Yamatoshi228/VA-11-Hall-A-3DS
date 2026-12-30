@@ -63,7 +63,10 @@ static int conds_ok_x(const char *c, const StoryCtx *ctx, int strict) {
     while (*c) {
         const char *e = strchr(c, ',');
         size_t len = e ? (size_t)(e - c) : strlen(c);
-        if (strict && c[0] == '?') return 0;
+        if (strict && c[0] == '?') {              /* "the way out is not there yet": always so when a scene is about to start */
+            static const char OPEN[] = "?(instance_exists())=0";
+            if (len != sizeof OPEN - 1 || memcmp(c, OPEN, len)) return 0;
+        }
         if (!term_ok(c, len, ctx)) return 0;
         if (!e) break;
         c = e + 1;

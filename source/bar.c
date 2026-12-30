@@ -84,6 +84,7 @@ BarPhase bar_step(Bar *b) {
                 return b->phase;
             }
             if (!b->stage_set) b->stage++;
+            b->stage_set = 0;
             continue;
         }
         if (story_has(b->story, 'm', b->day, b->client, b->stage)) { b->phase = BAR_MIX; return b->phase; }

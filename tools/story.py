@@ -152,7 +152,10 @@ def main(win, outdir, tl='en'):
                                 if feasible(terms) and row not in seen:
                                     seen.add(row); rows.append(row)
                             continue
-                        if not fx or not (tb or any(f[1] in ('mixertips', 'mixertips_double') for f in fx if f[0] == 'call')):
+                        # a guest who does not come today: nothing is said, the shift goes on with the next one
+                        moves = {f[1] for f in fx if f[0] == 'set'}
+                        skips = kind == 'day' and not tb and 'global.cur_day' not in moves and bool(moves & {'global.cur_client', 'global.cur_stage'})
+                        if not fx or not (tb or skips or any(f[1] in ('mixertips', 'mixertips_double') for f in fx if f[0] == 'call')):
                             continue
                         script = ptr = ''
                         if tb:

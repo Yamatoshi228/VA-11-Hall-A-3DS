@@ -19,7 +19,7 @@ int main(int argc, char **argv) {
     const char *s2 = "[XS:dantalk,1][C:15]Dana:[C:C] Left it where I was #last standing.[XS:danhide,1][E:7][STOPLIP:]";
     ok = script_parse_line(s2, strlen(s2), &l);
     assert(ok && !strcmp(l.text, "Left it where I was last standing.") && l.pointer == 7);
-    assert(l.nhide == 1 && !strcmp(l.hide[0], "dan"));
+    assert(l.nhide == 0 && l.ncue == 1 && l.cue[0].kind == CUE_LEAVE && !strcmp(l.cue[0].name, "dan") && l.cue[0].at == (int)strlen(l.text));      /* the goodbye is said before the guest goes */
     free(l.text);
     const char *s3 = "[XS:gilface,fucked][XS:giltalk,1][C:19]Gil:[C:C] Hm.[XS:giltalk,0][STOPLIP:]";
     ok = script_parse_line(s3, strlen(s3), &l);

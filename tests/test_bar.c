@@ -15,6 +15,16 @@ static int ends_with_mix(const Bar *b) {
     script_free(&sc);
     return r;
 }
+/* where the scene itself sends the shift: [XS:ph,N], [XS:client,N] */
+static void follow(Bar *b) {
+    char p[256]; Script sc; int a, e; snprintf(p, sizeof p, "%s/scripts/eng/%s.txt", DIR, b->script);
+    if (script_load(&sc, p) > 0 && script_segment(&sc, b->pointer, &a, &e) == 0) for (; a < e; a++) {
+        if (sc.lines[a].has_step) bar_note_step(b, sc.lines[a].next_step);
+        if (sc.lines[a].has_client) bar_note_client(b, sc.lines[a].next_client);
+        if (sc.lines[a].juke) bar_note_juke(b);
+    }
+    script_free(&sc);
+}
 #define DONE(b) bar_scene_done(&(b), ends_with_mix(&(b)))
 static const MixRule *drink(const char *id) { for (int i = 0; i < NR; i++) if (!strcmp(R[i].id, id)) return &R[i]; return NULL; }
 int main(int argc, char **argv) {
@@ -60,7 +70,7 @@ int main(int argc, char **argv) {
     /* walk a whole shift, serving a Beer every time: must terminate and play many scenes */
     Bar d; bar_init(&d, &t, 1, 0, 1); int scenes = 0;
     for (int guard = 0; guard < 500 && d.phase != BAR_DONE && d.phase != BAR_BREAK; guard++) {
-        if (d.phase == BAR_SCENE) { scenes++; DONE(d); } else if (d.phase == BAR_MIX) bar_serve(&d, drink("beer") ? drink("beer") : NULL, &mx);
+        if (d.phase == BAR_SCENE) { scenes++; follow(&d); DONE(d); } else if (d.phase == BAR_MIX) bar_serve(&d, drink("beer") ? drink("beer") : NULL, &mx);
     }
     printf("full run: %d scenes, %d drinks, tips %d, earned %d, ended=%s\n", scenes, d.served, d.tips, d.earned, d.phase == BAR_DONE ? "yes" : "NO");
     {   /* a right drink pays its price: real paying rows (mixertips 1/1/...) that ask for one drink */

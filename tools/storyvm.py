@@ -53,6 +53,7 @@ for (k, ctx), got in zip(cases, out):
         if tb:
             a = tb[-1][2]; outcomes.add('%s %s' % (files.get(str(a[0]).replace('global.', ''), str(a[0])), a[1]))
         elif fx and any(f[1] == 'mixertips' for f in fx if f[0] == 'call'): outcomes.add(' 0')
+        elif k[0] == 'day' and {f[1] for f in fx if f[0] == 'set'} & {'global.cur_client', 'global.cur_stage'} and not any(f[1] == 'global.cur_day' for f in fx if f[0] == 'set'): outcomes.add(' 0')      # on to the next guest, without a word
     ok = (got in outcomes) or (got == 'none' and not outcomes)
     if len(outcomes) == 1 and ok and got in outcomes: exact += 1
     if not ok:

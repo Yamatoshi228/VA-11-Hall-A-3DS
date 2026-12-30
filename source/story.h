@@ -32,7 +32,7 @@ void story_free(StoryTable *t);
 /* First row for (kind, day, client, stage) whose conditions hold in ctx; NULL if none. */
 const StoryRow *story_match(const StoryTable *t, char kind, int day, int client, int stage, const StoryCtx *ctx);
 
-/* Like story_match, but a term that cannot be evaluated offline (instance_exists, random choices,
+/* Like story_match, but a term that cannot be evaluated offline (instance_exists being true, random choices,
  * "distraction" events ...) makes the row NOT match. Used by the bar driver so scripted
  * interruptions are skipped instead of firing at the wrong time. */
 const StoryRow *story_match_strict(const StoryTable *t, char kind, int day, int client, int stage, const StoryCtx *ctx);

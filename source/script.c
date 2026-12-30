@@ -80,6 +80,7 @@ static void find_cue(DLine *o, const char *tag, size_t kn, const char *arg, size
     for (size_t i = 0; i < sizeof A / sizeof *A; i++) if (strlen(A[i].tag) == kn && !memcmp(tag, A[i].tag, kn) && strlen(A[i].arg) == an && !memcmp(arg, A[i].arg, an)) add_cue(o, A[i].kind, at, A[i].name, strlen(A[i].name));
 }
 
+static int said(const char *text, size_t n) { while (n) if (text[--n] != ' ') return 1; return 0; }      /* has the line any words yet? */
 int script_parse_line(const char *src, size_t len, DLine *o) {
     memset(o, 0, sizeof *o);
     o->mix = -1; o->speaker_col = -1;
@@ -97,7 +98,12 @@ int script_parse_line(const char *src, size_t len, DLine *o) {
             int resync = 0;
             for (size_t j = i + 1; j < len; j++) {
                 if (src[j] == ']') { close = src + j; break; }
-                if (src[j] == '[') { i = j; resync = 1; break; }
+                if (src[j] == '[') {                       /* it still says where the shift goes: the game reads the number and ignores the rest */
+                    if (j - i > 4 && !memcmp(src + i, "[XS:", 4)) {
+                        size_t q = i + 4; while (q < j && src[q] != '}') q++;
+                        if (q < j) add_xs(o, src + i + 4, q - i - 4);
+                    }
+                    i = j; resync = 1; break; }
             }
             if (resync) continue;
             if (close) {
@@ -124,11 +130,16 @@ int script_parse_line(const char *src, size_t len, DLine *o) {
                     add_show(o, arg, an);
                     if (tl) o->late |= 1;
                 } else if (kn == 2 && !memcmp(tag, "XS", 2)) {
-                    { int d0 = o->has_dare, h0 = o->codec_hide; add_xs(o, arg, an); if (tl) { if (o->has_dare != d0) o->late |= 4; if (o->codec_hide != h0) o->late |= 2; } }
+                    { int d0 = o->has_dare, h0 = o->codec_hide, n0 = o->nhide, f0 = o->nface; add_xs(o, arg, an);
+                      if (said(text, tl)) {               /* it happens when the words have been typed this far, not when the line starts */
+                          if (o->nhide > n0) { o->nhide = n0; add_cue(o, CUE_LEAVE, tl, o->hide[n0], strlen(o->hide[n0])); }
+                          if (o->nface > f0) { char pf[48]; o->nface = f0; snprintf(pf, sizeof pf, "%s,%s", o->face[f0].prefix, o->face[f0].face); add_cue(o, CUE_FACE, tl, pf, strlen(pf)); }
+                      }
+                      if (tl) { if (o->has_dare != d0) o->late |= 4; if (o->codec_hide != h0) o->late |= 2; } }
                 } else if (kn == 1 && tag[0] == 'E') {
                     o->pointer = atoi(arg);
                 } else if (kn == 7 && !memcmp(tag, "HIDEALL", 7)) {
-                    o->hide_all = 1;
+                    if (said(text, tl)) add_cue(o, CUE_ALL_LEAVE, tl, "", 0); else o->hide_all = 1;
                 } else if (kn >= 4 && kn <= 6 && !o->order[0]) {
                     /* the game's textbox_cmd_execute; only Stella's can be replaced by one of Jill's stray thoughts */
                     static const struct { const char *tag, *order; } OD[] = { { "STELLA", "odstr177/1,2,3,4,5,6,13,18,28,29,30" }, { "DON1", "odstr174" }, { "DON2", "odstr4" },

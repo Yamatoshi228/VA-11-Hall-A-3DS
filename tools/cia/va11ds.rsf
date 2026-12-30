@@ -1,6 +1,6 @@
 BasicInfo:
   Title                   : "va11ds"
-  ProductCode             : "CTR-P-VA11"
+  ProductCode             : "CTR-P-V11H"
   Logo                    : Homebrew
 
 RomFs:
@@ -8,7 +8,7 @@ RomFs:
 
 TitleInfo:
   Category                : Application
-  UniqueId                : 0xF3A11
+  UniqueId                : 0xF7C4A
   Version                 : 0
 
 Option:
